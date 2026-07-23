@@ -1,0 +1,45 @@
+{
+  "cookies": [
+    {
+      "name": "m",
+      "value": "b3a15f6a-d5bd-4676-a6a3-99e3d321b9494170be",
+      "domain": "m.stripe.com",
+      "path": "/",
+      "expires": 1818839370.40899,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "__stripe_mid",
+      "value": "cf8b07ae-a764-4056-b232-693a8bec5fdc1c18c3",
+      "domain": ".app.staging.cloudcolleague.com",
+      "path": "/",
+      "expires": 1815815370,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "__stripe_sid",
+      "value": "06508883-a709-473c-84a3-ffba629dbbe9d33ced",
+      "domain": ".app.staging.cloudcolleague.com",
+      "path": "/",
+      "expires": 1784281170,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "refresh_token",
+      "value": "89974bfd-3da2-4c0c-bcdc-7d8670b3e29496b95747-48bc-4a57-9e24-68dd7702ed75",
+      "domain": "api.auth.staging.cloudcolleague.com",
+      "path": "/",
+      "expires": 1784876627.824066,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    }
+  ],
+  "origins": []
+}
