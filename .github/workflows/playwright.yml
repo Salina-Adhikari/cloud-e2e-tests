@@ -13,10 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fail if payment-related test has no @restricted tag
         run: |
-          PAYMENT_PAGES="JobPage|TaskPage"
+          
           KEYWORDS="refund|payment|wallet|subscription|purchase|checkout|credit"
 
-          PAGE_MATCHES=$(grep -rlE "import.*(${PAYMENT_PAGES})" tests/ || true)
+          PAGE_MATCHES=$(grep -rlE "from ['\"].*\/(jobPage|taskPage)\.js['\"]" tests/ || true)
           KEYWORD_MATCHES=$(grep -rlEi "$KEYWORDS" tests/ || true)
           ALL_MATCHES=$(echo -e "$PAGE_MATCHES\n$KEYWORD_MATCHES" | sort -u | grep -v '^$')
 
