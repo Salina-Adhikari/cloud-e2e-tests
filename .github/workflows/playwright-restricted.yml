@@ -1,0 +1,64 @@
+name: Restricted Playwright Tests (Payments/Wallet)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
+      - name: Run Playwright tests (restricted only)
+        env:
+          BASE_URL: ${{ secrets.BASE_URL }}
+          EMAIL: ${{ secrets.EMAIL }}
+          PASSWORD: ${{ secrets.PASSWORD }}
+          JOB_TITLE: ${{ secrets.JOB_TITLE }}
+          JOB_CATEGORY: ${{ secrets.JOB_CATEGORY }}
+          JOB_SUBCATEGORY: ${{ secrets.JOB_SUBCATEGORY }}
+          JOB_TYPE: ${{ secrets.JOB_TYPE }}
+          JOB_LOCATION_QUERY: ${{ secrets.JOB_LOCATION_QUERY }}
+          JOB_LOCATION_TITLE: ${{ secrets.JOB_LOCATION_TITLE }}
+          JOB_SKILL: ${{ secrets.JOB_SKILL }}
+          JOB_RATE: ${{ secrets.JOB_RATE }}
+          JOB_SALARY: ${{ secrets.JOB_SALARY }}
+          JOB_SCREENING_QUESTION: ${{ secrets.JOB_SCREENING_QUESTION }}
+          TASK_TITLE: ${{ secrets.TASK_TITLE }}
+          TASK_CATEGORY: ${{ secrets.TASK_CATEGORY }}
+          TASK_SUBCATEGORY: ${{ secrets.TASK_SUBCATEGORY }}
+          TASK_WORK_TYPE: ${{ secrets.TASK_WORK_TYPE }}
+          TASK_LOCATION_QUERY: ${{ secrets.TASK_LOCATION_QUERY }}
+          TASK_SKILL: ${{ secrets.TASK_SKILL }}
+          TASK_BUDGET_TYPE: ${{ secrets.TASK_BUDGET_TYPE }}
+          TASK_BUDGET: ${{ secrets.TASK_BUDGET }}
+          TASK_TIME: ${{ secrets.TASK_TIME }}
+          TASK_TIME_UNIT: ${{ secrets.TASK_TIME_UNIT }}
+          TASK_VISIBILITY: ${{ secrets.TASK_VISIBILITY }}
+          TASK_INVITE_USER: ${{ secrets.TASK_INVITE_USER }}
+          SEEKER_EMAIL: ${{ secrets.SEEKER_EMAIL }}
+          SEEKER_PASSWORD: ${{ secrets.SEEKER_PASSWORD }}
+          SEEKER_INBOX: ${{ secrets.SEEKER_INBOX }}
+          APPLY_JOB_TITLE: ${{ secrets.APPLY_JOB_TITLE }}
+          APPLY_REF_FIRST: ${{ secrets.APPLY_REF_FIRST }}
+          APPLY_REF_LAST: ${{ secrets.APPLY_REF_LAST }}
+          APPLY_REF_EMAIL: ${{ secrets.APPLY_REF_EMAIL }}
+          APPLY_REF_DESIGNATION: ${{ secrets.APPLY_REF_DESIGNATION }}
+          APPLY_REF_MOBILE: ${{ secrets.APPLY_REF_MOBILE }}
+          APPLY_ANSWER: ${{ secrets.APPLY_ANSWER }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: npx playwright test --project=employer-restricted --project=seeker-restricted
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-restricted
+          path: playwright-report/
+          retention-days: 30

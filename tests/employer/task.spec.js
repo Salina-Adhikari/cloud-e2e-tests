@@ -8,7 +8,7 @@ import TaskPage from '../../Page/taskPage.js';
 // just redirect /login -> dashboard without that token.
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test('create a task', async ({ page }) => {
+test('create a task',{tag:'@restricted'}, async ({ page }) => {
   // Long flow: UI login + tutorial + AI description generation + 4 wizard steps.
   test.setTimeout(120_000);
 

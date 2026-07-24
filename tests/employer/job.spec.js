@@ -6,7 +6,7 @@ import AdminPage from '../../Page/adminPage.js';
 // App token is in-memory only (storageState can't restore it), so UI-login here.
 // After posting, switches to the admin portal and approves the job so it goes
 // Active — approveJob only acts if the post is still Pending.
-test('create a job and approve it', async ({ page }) => {
+test('create a job and approve it',{tag:'@restricted'},async ({ page }) => {
   test.setTimeout(150_000);
 
   const jobTitle = process.env.JOB_TITLE;
