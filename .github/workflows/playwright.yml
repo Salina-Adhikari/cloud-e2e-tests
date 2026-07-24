@@ -13,19 +13,26 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fail if payment-related test has no @restricted tag
         run: |
-          MATCHES=$(grep -rlEi "refund|payment|wallet|subscription|purchase|checkout|credit" tests/ || true)
+          PAYMENT_PAGES="JobPage|TaskPage"
+          KEYWORDS="refund|payment|wallet|subscription|purchase|checkout|credit"
+
+          PAGE_MATCHES=$(grep -rlE "import.*(${PAYMENT_PAGES})" tests/ || true)
+          KEYWORD_MATCHES=$(grep -rlEi "$KEYWORDS" tests/ || true)
+          ALL_MATCHES=$(echo -e "$PAGE_MATCHES\n$KEYWORD_MATCHES" | sort -u | grep -v '^$')
+
           UNTAGGED=""
-          for file in $MATCHES; do
+          for file in $ALL_MATCHES; do
             if ! grep -q "@restricted" "$file"; then
               UNTAGGED="$UNTAGGED $file"
             fi
           done
+
           if [ -n "$UNTAGGED" ]; then
-            echo "❌ Payment-related test(s) missing @restricted tag:"
+            echo "❌ Missing @restricted tag in:"
             echo "$UNTAGGED"
             exit 1
           fi
-          echo "✅ All payment-related tests are tagged."
+          echo "✅ All checks passed."
 
   test:
     needs: check-restricted-tags
